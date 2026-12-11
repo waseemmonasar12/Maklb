@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ريماس وسيم – حب لا ينتهي ♾️ | عالم رومانسي صُنع خصيصاً من وسيم إلى ريماس." />
+  <meta name="theme-color" content="#07050a" />
+  <meta property="og:title" content="RIMAS & WASEEM – حب لا ينتهي ❤️" />
+  <meta property="og:description" content="أهلاً بكِ في عالم وسيم وريماس — أنتِ لستِ مجرد حب، أنتِ أجمل أقداري." />
+  <meta property="og:type" content="website" />
+  <title>RIMAS & WASEEM – حب لا ينتهي ♾️</title>
+
+  <!-- خطوط عربية وإنجليزية فاخرة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cinzel:wght@500;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. الهوية البصرية والمتغيرات (Design Tokens)
+       ========================================================================== */
+    :root {
+      --bg-royal: #07050a;
+      --bg-deep: #110714;
+      --bg-velvet: #1a0918;
+      --crimson: #9f1239;
+      --crimson-deep: #6b0f2a;
+      --rose-luxury: #f472b6;
+      --rose-soft: #fbcfe8;
+      --gold: #d4af37;
+      --gold-light: #f6e2a1;
+      --gold-dark: #9c7a1c;
+      --text-main: #fdf4f7;
+      --text-muted: #d6c3ce;
+      --glass-bg: rgba(255, 255, 255, 0.045);
+      --glass-border: rgba(212, 175, 55, 0.22);
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --font-sans: 'Tajawal', sans-serif;
+      --font-serif: 'Amiri', serif;
+      --font-calligraphy: 'Aref Ruqaa', serif;
+      --font-latin: 'Cinzel', serif;
+      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background-color: var(--bg-royal);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      overflow-x: hidden;
+      background: radial-gradient(circle at 20% 10%, #1d091b 0%, var(--bg-royal) 55%, #050308 100%);
+      color: var(--text-main);
+      line-height: 1.8;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    ::selection {
+      background: rgba(244, 114, 182, 0.35);
+      color: var(--gold-light);
+    }
+
+    /* خلفية الكانفاس المتحركة للنجوم والقلوب */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* طبقة الاحتفال الختامي */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 950;
+      pointer-events: none;
+    }
+
+    /* شريط التنقل العائم */
+    .top-nav {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120%);
+      width: min(94%, 1080px);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(14, 7, 18, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+      transition: transform 0.8s var(--transition-smooth), opacity 0.8s ease;
+      opacity: 0;
+    }
+
+    .top-nav.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .nav-brand {
+      font-family: var(--font-latin);
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--rose-luxury));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--gold-light);
+    }
+
+    .nav-menu-btn {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-light);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.95);
+      width: min(92%, 420px);
+      z-index: 499;
+      background: rgba(15, 7, 20, 0.94);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 20px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s var(--transition-smooth);
+    }
+
+    .mobile-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .mobile-drawer a {
+      color: var(--text-main);
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      text-align: center;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mobile-drawer a:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    @media (min-width: 960px) {
+      .nav-links { display: flex; }
+      .nav-menu-btn { display: none; }
+    }
+
+    /* ==========================================================================
+       2. شاشة الدخول السينمائية (Splash Screen)
+       ========================================================================== */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 20px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(159, 18, 57, 0.28), transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.14), transparent 45%),
+        linear-gradient(180deg, #060309 0%, #130616 55%, #07040a 100%);
+      transition: opacity 1.2s var(--transition-smooth), transform 1.2s var(--transition-smooth), visibility 1.2s ease;
+    }
+
+    .splash-screen.exiting {
+      opacity: 0;
+      transform: scale(1.12);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-halo {
+      position: absolute;
+      width: min(86vw, 560px);
+      height: min(86vw, 560px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.16) 0%, rgba(159, 18, 57, 0.08) 45%, transparent 72%);
+      filter: blur(28px);
+      animation: pulseHalo 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulseHalo {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .splash-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* وردة ثلاثية الأبعاد بـ CSS */
+    .rose-3d-wrap {
+      perspective: 700px;
+      margin-bottom: 6px;
+    }
+
+    .rose-3d {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      transform-style: preserve-3d;
+      animation: floatRose 5s ease-in-out infinite;
+    }
+
+    .rose-petal {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50% 50% 50% 10%;
+      background: radial-gradient(circle at 30% 30%, #ff85b3, #b91c48 55%, #4c0519 100%);
+      box-shadow: inset 0 0 12px rgba(255, 220, 235, 0.35), 0 8px 20px rgba(0, 0, 0, 0.45);
+      transform-origin: center;
+    }
+
+    .rose-petal:nth-child(1) { transform: rotate(0deg) rotateX(22deg); }
+    .rose-petal:nth-child(2) { transform: rotate(60deg) rotateX(25deg) scale(0.94); }
+    .rose-petal:nth-child(3) { transform: rotate(120deg) rotateX(28deg) scale(0.88); }
+    .rose-petal:nth-child(4) { transform: rotate(180deg) rotateX(25deg) scale(0.82); }
+    .rose-petal:nth-child(5) { transform: rotate(240deg) rotateX(28deg) scale(0.76); }
+    .rose-petal:nth-child(6) {
+      inset: 21px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--gold-light), #e11d48 65%, #6b0f2a 100%);
+      transform: translateZ(14px);
+    }
+
+    @keyframes floatRose {
+      0%, 100% { transform: translateY(0) rotateY(-12deg) rotateZ(-4deg); }
+      50% { transform: translateY(-10px) rotateY(14deg) rotateZ(5deg); }
+    }
+
+    .splash-welcome {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--rose-soft);
+      letter-spacing: 0.06em;
+      padding: 6px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(244, 114, 182, 0.25);
+      backdrop-filter: blur(10px);
+    }
+
+    .splash-rimas {
+      font-family: var(--font-latin);
+      font-size: clamp(3.4rem, 13vw, 7.6rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.16em;
+      text-indent: 0.16em;
+      background: linear-gradient(120deg, #fff5d6 0%, var(--gold) 30%, #ff9ec7 60%, var(--gold-light) 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 28px rgba(212, 175, 55, 0.35));
+      animation: shimmerGold 5s linear infinite;
+    }
+
+    @keyframes shimmerGold {
+      to { background-position: 220% center; }
+    }
+
+    .splash-amp {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--rose-luxury);
+      margin: -6px 0;
+    }
+
+    .splash-waseem {
+      font-family: var(--font-latin);
+      font-size: clamp(1.35rem, 4.5vw, 2.4rem);
+      font-weight: 500;
+      letter-spacing: 0.42em;
+      text-indent: 0.42em;
+      color: var(--gold-light);
+      opacity: 0.92;
+    }
+
+    .splash-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 3.2vw, 1.85rem);
+      color: var(--text-main);
+      margin-top: 10px;
+      max-width: 580px;
+      text-shadow: 0 2px 18px rgba(244, 114, 182, 0.25);
+    }
+
+    .btn-enter {
+      margin-top: 22px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 17px 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 226, 161, 0.6);
+      background: linear-gradient(135deg, var(--crimson) 0%, #c02657 50%, var(--gold-dark) 100%);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 38px rgba(159, 18, 57, 0.55), 0 0 22px rgba(212, 175, 55, 0.25);
+      transition: transform 0.35s var(--transition-smooth), box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+
+    .btn-enter::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.32) 50%, transparent 75%);
+      transform: translateX(120%);
+      transition: transform 0.8s ease;
+    }
+
+    .btn-enter:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 18px 46px rgba(244, 114, 182, 0.45), 0 0 32px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-enter:hover::after {
+      transform: translateX(-120%);
+    }
+
+    /* ==========================================================================
+       3. البنية العامة للأقسام
+       ========================================================================== */
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      position: relative;
+      padding: clamp(72px, 10vw, 128px) clamp(16px, 4vw, 40px);
+      overflow-x: clip;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: clamp(40px, 6vw, 68px);
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-calligraphy);
+      font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.3;
+      background: linear-gradient(135deg, #ffffff 0%, var(--gold-light) 48%, var(--rose-luxury) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: clamp(0.98rem, 2.2vw, 1.15rem);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* حركات الظهور عند التمرير */
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.9s var(--transition-smooth), transform 0.9s var(--transition-smooth);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       4. قسم الرسالة الرئيسية (إلى أميرتي ريماس)
+       ========================================================================== */
+    .letter-section {
+      background: radial-gradient(circle at 80% 20%, rgba(159, 18, 57, 0.16), transparent 52%);
+      padding-top: clamp(110px, 14vw, 150px);
+    }
+
+    .letter-card {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: clamp(28px, 5vw, 60px);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(30, 12, 28, 0.78), rgba(12, 6, 16, 0.88));
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      box-shadow: var(--glass-shadow), inset 0 0 60px rgba(244, 114, 182, 0.05);
+    }
+
+    .letter-card::before,
+    .letter-card::after {
+      content: "✦";
+      position: absolute;
+      color: var(--gold);
+      font-size: 1.4rem;
+      opacity: 0.7;
+    }
+
+    .letter-card::before { top: 18px; right: 22px; }
+    .letter-card::after { bottom: 18px; left: 22px; }
+
+    .letter-body {
+      font-family: var(--font-serif);
+      font-size: clamp(1.22rem, 2.5vw, 1.52rem);
+      line-height: 2.15;
+      color: #fff6fa;
+      min-height: 260px;
+      white-space: pre-line;
+    }
+
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: var(--gold-light);
+      vertical-align: middle;
+      margin-right: 4px;
+      animation: blinkCursor 0.8s steps(1) infinite;
+    }
+
+    @keyframes blinkCursor {
+      50% { opacity: 0; }
+    }
+
+    .letter-footer {
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .letter-signature {
+      font-family: var(--font-calligraphy);
+      font-size: 1.5rem;
+      color: var(--gold-light);
+    }
+
+    .btn-subtle {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      color: var(--rose-soft);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-subtle:hover {
+      background: rgba(212, 175, 55, 0.16);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       5. قسم لماذا أحبك؟ (6 بطاقات بتأثيرات مستقلة)
+       ========================================================================== */
+    .reasons-section {
+      background: linear-gradient(180deg, transparent, rgba(28, 9, 25, 0.65), transparent);
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .reasons-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .reasons-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .reason-card {
+      position: relative;
+      padding: 32px 26px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.45s var(--transition-smooth), border-color 0.4s ease, box-shadow 0.45s ease;
+    }
+
+    .reason-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.65rem;
+      margin-bottom: 18px;
+      background: rgba(244, 114, 182, 0.12);
+      border: 1px solid rgba(244, 114, 182, 0.25);
+      transition: transform 0.45s var(--transition-smooth);
+    }
+
+    .reason-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .reason-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.85;
+    }
+
+    /* تأثير خاص لكل بطاقة */
+    .reason-1:hover {
+      transform: translateY(-10px) rotate(-1deg);
+      border-color: rgba(244, 114, 182, 0.6);
+      box-shadow: 0 22px 45px rgba(244, 114, 182, 0.18);
+    }
+    .reason-1:hover .reason-icon { transform: scale(1.18) rotate(12deg); }
+
+    .reason-2:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: rgba(212, 175, 55, 0.65);
+      box-shadow: 0 20px 45px rgba(212, 175, 55, 0.16);
+    }
+    .reason-2::after {
+      content: "";
+      position: absolute;
+      inset: -100%;
+      background: conic-gradient(from 0deg, transparent, rgba(212, 175, 55, 0.12), transparent 30%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .reason-2:hover::after {
+      opacity: 1;
+      animation: spinGlow 4s linear infinite;
+    }
+    @keyframes spinGlow { to { transform: rotate(360deg); } }
+
+    .reason-3:hover {
+      transform: translateY(-10px);
+      border-color: rgba(251, 207, 232, 0.55);
+      box-shadow: 0 0 35px rgba(244, 114, 182, 0.22);
+    }
+    .reason-3:hover .reason-icon { animation: soundPulse 1s ease-in-out infinite; }
+    @keyframes soundPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 114, 182, 0.5); }
+      70% { box-shadow: 0 0 0 16px rgba(244, 114, 182, 0); }
+    }
+
+    .reason-4:hover {
+      transform: translateY(-9px) scale(1.03);
+      border-color: rgba(225, 29, 72, 0.7);
+      box-shadow: 0 20px 45px rgba(159, 18, 57, 0.35);
+    }
+    .reason-4:hover .reason-icon { animation: heartBeat 0.9s ease-in-out infinite; }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.22); }
+      50% { transform: scale(1.05); }
+      75% { transform: scale(1.18); }
+    }
+
+    .reason-5:hover {
+      transform: translateY(-10px) rotate(1deg);
+      border-color: rgba(246, 226, 161, 0.6);
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.1), rgba(159, 18, 57, 0.12));
+    }
+
+    .reason-6 {
+      background: linear-gradient(145deg, rgba(159, 18, 57, 0.2), rgba(212, 175, 55, 0.08));
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+    .reason-6:hover {
+      transform: translateY(-12px) scale(1.03);
+      box-shadow: 0 25px 55px rgba(212, 175, 55, 0.22), 0 0 30px rgba(244, 114, 182, 0.25);
+    }
+
+    /* ==========================================================================
+       6. قسم قصة حبنا (Timeline قابل للتعديل)
+       ========================================================================== */
+    .timeline-section {
+      background: radial-gradient(circle at 15% 50%, rgba(212, 175, 55, 0.09), transparent 50%);
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 10px 0;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 22px;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, var(--gold), var(--rose-luxury), var(--crimson), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-right: 60px;
+      margin-bottom: 34px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      top: 22px;
+      right: 13px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-light), var(--crimson));
+      box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.15), 0 0 18px var(--rose-luxury);
+    }
+
+    .timeline-card {
+      padding: 24px 26px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      backdrop-filter: blur(14px);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .timeline-card:hover {
+      transform: translateX(-6px);
+      border-color: rgba(244, 114, 182, 0.5);
+    }
+
+    .timeline-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--gold-light);
+    }
+
+    .timeline-date-input {
+      background: rgba(15, 7, 20, 0.7);
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      color: var(--rose-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      width: 170px;
+      text-align: center;
+      transition: border-color 0.3s ease;
+    }
+
+    .timeline-date-input:focus {
+      outline: none;
+      border-style: solid;
+      border-color: var(--gold);
+    }
+
+    .timeline-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    @media (min-width: 820px) {
+      .timeline::before {
+        right: 50%;
+        transform: translateX(50%);
+      }
+      .timeline-item {
+        width: 50%;
+        padding-right: 0;
+        padding-left: 44px;
+      }
+      .timeline-item:nth-child(even) {
+        margin-right: auto;
+        padding-left: 0;
+        padding-right: 44px;
+      }
+      .timeline-item .timeline-dot {
+        right: auto;
+        left: -10px;
+      }
+      .timeline-item:nth-child(even) .timeline-dot {
+        left: auto;
+        right: -10px;
+      }
+    }
+
+    /* ==========================================================================
+       7. قسم الرسائل السرية (أظرف تفاعلية)
+       ========================================================================== */
+    .secrets-section {
+      background: linear-gradient(180deg, rgba(16, 6, 18, 0.4), rgba(28, 8, 22, 0.85), rgba(16, 6, 18, 0.4));
+    }
+
+    .envelopes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 680px) {
+      .envelopes-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .envelope-card {
+      position: relative;
+      padding: 36px 24px 28px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(42, 12, 32, 0.85), rgba(18, 6, 18, 0.92));
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.4s var(--transition-smooth), box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+
+    .envelope-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 76px;
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.14), transparent);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transition: transform 0.45s var(--transition-smooth);
+      transform-origin: top center;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold);
+      box-shadow: 0 22px 45px rgba(159, 18, 57, 0.32);
+    }
+
+    .envelope-card:hover::before {
+      transform: rotateX(45deg);
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 2;
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 30%, #e11d48, #7f102c 70%, #4c0519 100%);
+      border: 2px solid rgba(246, 226, 161, 0.65);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 0 12px rgba(255, 255, 255, 0.25);
+      font-size: 1.5rem;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-card:hover .wax-seal {
+      transform: scale(1.12) rotate(-8deg);
+    }
+
+    .envelope-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .envelope-hint {
+      font-size: 0.9rem;
+      color: var(--rose-soft);
+      opacity: 0.85;
+    }
+
+    /* نافذة الرسالة السرية (Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(5, 2, 8, 0.82);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: clamp(26px, 5vw, 44px);
+      border-radius: 26px;
+      background: linear-gradient(160deg, #1d0a1c, #0d0611);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+      transform: scale(0.92) translateY(20px);
+      transition: transform 0.4s var(--transition-smooth);
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-title {
+      font-family: var(--font-calligraphy);
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      padding-left: 44px;
+    }
+
+    .modal-text {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      line-height: 2.05;
+      color: #fff4f8;
+      white-space: pre-line;
+    }
+
+    /* ==========================================================================
+       8. قسم معرض الذكريات (Masonry Gallery + Lightbox)
+       ========================================================================== */
+    .gallery-tools {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .gallery-upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold-light);
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .gallery-upload-label:hover {
+      background: rgba(212, 175, 55, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .masonry-gallery {
+      column-count: 1;
+      column-gap: 18px;
+    }
+
+    @media (min-width: 600px) { .masonry-gallery { column-count: 2; } }
+    @media (min-width: 980px) { .masonry-gallery { column-count: 3; } }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 18px;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      background: linear-gradient(145deg, rgba(35, 11, 30, 0.9), rgba(14, 7, 18, 0.95));
+      cursor: pointer;
+      transition: transform 0.4s var(--transition-smooth), box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+
+    .masonry-item:hover {
+      transform: translateY(-6px);
+      border-color: var(--rose-luxury);
+      box-shadow: 0 18px 40px rgba(159, 18, 57, 0.3);
+    }
+
+    .masonry-item img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.6s var(--transition-smooth);
+    }
+
+    .masonry-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .memory-placeholder {
+      padding: 36px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(244, 114, 182, 0.16), transparent 65%),
+        linear-gradient(160deg, #1b0a1a, #0e0612);
+    }
+
+    .memory-placeholder.tall { min-height: 310px; }
+    .memory-placeholder.medium { min-height: 240px; }
+    .memory-placeholder.short { min-height: 195px; }
+
+    .placeholder-emblem {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .memory-caption {
+      padding: 14px 18px;
+      background: rgba(10, 5, 14, 0.82);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .memory-caption h4 {
+      font-family: var(--font-serif);
+      color: var(--gold-light);
+      font-size: 1.15rem;
+      margin-bottom: 2px;
+    }
+
+    .memory-caption span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Lightbox */
+    .lightbox-content {
+      max-width: 820px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox-stage {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: #0d0611;
+      margin-bottom: 14px;
+    }
+
+    .lightbox-stage img {
+      max-height: 70vh;
+      width: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* ==========================================================================
+       9. قسم عداد الحب (قابل للتعديل بدون تاريخ وهمي)
+       ========================================================================== */
+    .counter-section {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(159, 18, 57, 0.2), transparent 60%);
+    }
+
+    .counter-panel {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: clamp(28px, 5vw, 48px);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: var(--glass-shadow);
+      text-align: center;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 24px 0 30px;
+    }
+
+    @media (min-width: 680px) {
+      .counter-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .counter-box {
+      padding: 24px 14px;
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(38, 12, 32, 0.85), rgba(14, 6, 18, 0.92));
+      border: 1px solid rgba(244, 114, 182, 0.26);
+      box-shadow: inset 0 0 24px rgba(212, 175, 55, 0.06);
+    }
+
+    .counter-num {
+      font-family: var(--font-latin);
+      font-size: clamp(2rem, 5.5vw, 3.2rem);
+      font-weight: 700;
+      background: linear-gradient(180deg, #fff8dc, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .counter-label {
+      color: var(--rose-soft);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .counter-config {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .counter-config label {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .counter-input {
+      background: rgba(10, 5, 14, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      color-scheme: dark;
+    }
+
+    .counter-status {
+      width: 100%;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       10. قسم وعود وسيم لريماس
+       ========================================================================== */
+    .promises-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .promise-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 28px;
+      border-radius: 20px;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.08), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      transition: transform 0.35s var(--transition-smooth), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .promise-item:hover {
+      transform: translateX(-8px);
+      border-color: var(--gold);
+      box-shadow: 0 14px 36px rgba(212, 175, 55, 0.12);
+    }
+
+    .promise-num {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-latin);
+      font-weight: 700;
+      color: #140812;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
+    }
+
+    .promise-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+      color: #fff6fa;
+    }
+
+    /* ==========================================================================
+       11. قسم المستقبل (أحلامنا التي لم تأتِ بعد)
+       ========================================================================== */
+    .future-section {
+      background:
+        radial-gradient(circle at 25% 30%, rgba(99, 102, 241, 0.18), transparent 45%),
+        radial-gradient(circle at 75% 70%, rgba(244, 114, 182, 0.18), transparent 48%),
+        linear-gradient(180deg, #06040d 0%, #0e0820 50%, #07040b 100%);
+      overflow: hidden;
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, #fff, rgba(244, 114, 182, 0.5), transparent);
+      opacity: 0;
+      transform: rotate(-28deg);
+      animation: shoot 7s linear infinite;
+      pointer-events: none;
+    }
+
+    .shooting-star:nth-child(1) { top: 18%; left: 70%; animation-delay: 0s; }
+    .shooting-star:nth-child(2) { top: 45%; left: 85%; animation-delay: 3.5s; }
+
+    @keyframes shoot {
+      0% { transform: translate(0, 0) rotate(-28deg); opacity: 0; }
+      8% { opacity: 1; }
+      22% { transform: translate(-360px, 190px) rotate(-28deg); opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    .dreams-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 760px) {
+      .dreams-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .dream-card {
+      padding: 30px 24px;
+      border-radius: 22px;
+      background: rgba(15, 10, 32, 0.62);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(251, 207, 232, 0.2);
+      text-align: center;
+      transition: transform 0.4s ease, border-color 0.4s ease;
+    }
+
+    .dream-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold-light);
+    }
+
+    .dream-card .star-glyph {
+      font-size: 1.9rem;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .dream-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .dream-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* ==========================================================================
+       12. المفاجأة الأخيرة (التجربة الختامية السينمائية)
+       ========================================================================== */
+    .finale-section {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #030205;
+      transition: background 2s ease;
+    }
+
+    .finale-section.bloom {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(190, 24, 93, 0.35), transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.22), transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(244, 114, 182, 0.2), transparent 50%),
+        #0b040c;
+    }
+
+    .finale-content {
+      max-width: 820px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .finale-name {
+      font-family: var(--font-latin);
+      font-size: clamp(3.2rem, 12vw, 7rem);
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-indent: 0.18em;
+      background: linear-gradient(120deg, #fff5cc 0%, var(--gold) 35%, #ffe699 55%, var(--gold-dark) 80%, #fff5cc 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 34px rgba(212, 175, 55, 0.45));
+      animation: shimmerGold 4.5s linear infinite;
+      margin-bottom: 22px;
+    }
+
+    .finale-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 3.2vw, 1.95rem);
+      line-height: 2;
+      color: #fff6fa;
+      margin-bottom: 34px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .btn-surprise {
+      padding: 18px 42px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-light);
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--crimson));
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 14px 40px rgba(212, 175, 55, 0.32), 0 0 30px rgba(244, 114, 182, 0.3);
+      transition: transform 0.35s var(--transition-smooth), box-shadow 0.35s ease;
+    }
+
+    .btn-surprise:hover {
+      transform: scale(1.06) translateY(-4px);
+      box-shadow: 0 20px 50px rgba(244, 114, 182, 0.5);
+    }
+
+    .surprise-banner {
+      margin-top: 28px;
+      padding: 20px 26px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(246, 226, 161, 0.5);
+      backdrop-filter: blur(14px);
+      font-family: var(--font-calligraphy);
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      color: var(--gold-light);
+      opacity: 0;
+      transform: translateY(18px) scale(0.95);
+      transition: all 0.7s var(--transition-smooth);
+      pointer-events: none;
+    }
+
+    .surprise-banner.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ==========================================================================
+       13. مشغل الموسيقى العائم (اختياري بدون تشغيل تلقائي)
+       ========================================================================== */
+    .music-dock {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(16, 7, 20, 0.82);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .music-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      background: rgba(244, 114, 182, 0.14);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.08);
+      background: rgba(212, 175, 55, 0.28);
+    }
+
+    .music-label {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 28px 16px 82px;
+      border-top: 1px solid rgba(212, 175, 55, 0.14);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      background: #050208;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- خلفية النجوم والقلوب المتحركة -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== 1. شاشة الدخول السينمائية ==================== -->
+  <div id="splash" class="splash-screen" role="dialog" aria-label="شاشة الدخول إلى عالم وسيم وريماس">
+    <div class="splash-halo" aria-hidden="true"></div>
+    <div class="splash-content">
+      <div class="rose-3d-wrap" aria-hidden="true">
+        <div class="rose-3d">
+          <span class="rose-petal"></span>
+          <span class="rose-petal"></span>
+          <span class="rose-petal"></span>
+          <span class="rose-petal"></span>
+          <span class="rose-petal"></span>
+          <span class="rose-petal"></span>
+        </div>
+      </div>
+      <p class="splash-welcome">أهلاً بكِ في عالم وسيم وريماس</p>
+      <h1 class="splash-rimas">RIMAS</h1>
+      <span class="splash-amp">♾️</span>
+      <p class="splash-waseem">WASEEM</p>
+      <p class="splash-quote">«أنتِ لستِ مجرد حب، أنتِ أجمل أقداري.»</p>
+      <button id="enter-btn" class="btn-enter" type="button">
+        <span>ادخلي إلى عالم حبنا ❤️</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- شريط التنقل العائم -->
+  <header>
+    <nav id="top-nav" class="top-nav" aria-label="التنقل الرئيسي">
+      <div class="nav-brand">RIMAS ♾️ WASEEM</div>
+      <ul class="nav-links">
+        <li><a href="#letter">الرسالة</a></li>
+        <li><a href="#reasons">لماذا أحبكِ</a></li>
+        <li><a href="#timeline">قصتنا</a></li>
+        <li><a href="#secrets">رسائل سرية</a></li>
+        <li><a href="#gallery">الذكريات</a></li>
+        <li><a href="#counter">عداد الحب</a></li>
+        <li><a href="#promises">وعودي</a></li>
+        <li><a href="#future">المستقبل</a></li>
+        <li><a href="#finale">المفاجأة</a></li>
+      </ul>
+      <button id="menu-toggle" class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer">الأقسام ☰</button>
+    </nav>
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <a href="#letter">إلى أميرتي</a>
+      <a href="#reasons">لماذا أحبكِ</a>
+      <a href="#timeline">قصة حبنا</a>
+      <a href="#secrets">رسائل سرية</a>
+      <a href="#gallery">معرض الذكريات</a>
+      <a href="#counter">عداد الحب</a>
+      <a href="#promises">وعود وسيم</a>
+      <a href="#future">أحلامنا</a>
+      <a href="#finale">المفاجأة الأخيرة</a>
+    </div>
+  </header>
+
+  <main id="main-world">
+
+    <!-- ==================== 2. قسم الرسالة الرئيسية ==================== -->
+    <section id="letter" class="letter-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-badge">✦ من قلب وسيم ✦</span>
+          <h2 class="section-title">إلى أميرتي ريماس</h2>
+          <p class="section-subtitle">كلمات خرجت من أعمق مكان في قلبي لتبقى شاهدة على أنكِ أجمل ما حدث لي.</p>
+        </div>
+
+        <article class="letter-card reveal" aria-live="polite">
+          <div id="typewriter-output" class="letter-body"></div>
+          <div class="letter-footer">
+            <span class="letter-signature">المحب لكِ دائماً... وسيم ❤️</span>
+            <button id="skip-typewriter" class="btn-subtle" type="button">عرض الرسالة كاملة</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 3. قسم لماذا أحبك؟ ==================== -->
+    <section id="reasons" class="reasons-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-badge">❤️ أسباب لا تنتهي</span>
+          <h2 class="section-title">لماذا أحبكِ يا ريماس؟</h2>
+          <p class="section-subtitle">لو سألوني عن سرّ سعادتي، لأشرتُ إليكِ وقلت: لأن كل ما فيكِ يستحق أن يُحب.</p>
+        </div>
+
+        <div class="reasons-grid">
+          <article class="reason-card reason-1 reveal">
+            <div class="reason-icon">✨</div>
+            <h3>أحب ابتسامتكِ</h3>
+            <p>ابتسامتكِ هي الضوء الذي يبدد تعب أيامي، لحظة واحدة منها كافية لتعيد لقلبي طمأنينته وبهجته.</p>
+          </article>
+
+          <article class="reason-card reason-2 reveal">
+            <div class="reason-icon">🌹</div>
+            <h3>أحب تفاصيلكِ الصغيرة</h3>
+            <p>أحب كل تفصيلة عفوية فيكِ؛ نظراتكِ، اهتماماتكِ، وكلماتكِ البسيطة التي لا ينتبه لها أحد سواي.</p>
+          </article>
+
+          <article class="reason-card reason-3 reveal">
+            <div class="reason-icon">🎵</div>
+            <h3>أحب صوتكِ</h3>
+            <p>صوتكِ هو الموسيقى الأجمل في حياتي، حين أسمعه أشعر أن العالم كله يهدأ ليسمعكِ معي.</p>
+          </article>
+
+          <article class="reason-card reason-4 reveal">
+            <div class="reason-icon">❤️</div>
+            <h3>أحب قلبكِ</h3>
+            <p>قلبكِ النقي والحنون هو أجمل وطن سكنته، وفيه وجدت الأمان والصدق الذي لم أعرفه من قبل.</p>
+          </article>
+
+          <article class="reason-card reason-5 reveal">
+            <div class="reason-icon">🌟</div>
+            <h3>أحب وجودكِ في حياتي</h3>
+            <p>وجودكِ غيّر معنى الأيام وجعل للحياة لوناً وطعماً أجمل، كأنكِ النور الذي أضاء عالمي.</p>
+          </article>
+
+          <article class="reason-card reason-6 reveal">
+            <div class="reason-icon">♾️</div>
+            <h3>أحبكِ لأنكِ أنتِ</h3>
+            <p>بلا شروط وبلا حدود؛ أحبكِ كما أنتِ، بروحكِ وعفويتكِ وكل ما يجعلكِ ريماس التي لا تشبه أحداً.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. قسم قصة حبنا (Timeline) ==================== -->
+    <section id="timeline" class="timeline-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-badge">⏳ محطات في الذاكرة</span>
+          <h2 class="section-title">قصة حبنا</h2>
+          <p class="section-subtitle">يمكنكِ تعديل التواريخ مباشرة في كل محطة لتوثيق أيامنا الحقيقية كما عشناها.</p>
+        </div>
+
+        <div id="timeline-container" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. قسم الرسائل السرية ==================== -->
+    <section id="secrets" class="secrets-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-badge">💌 صندوق الرسائل السرية</span>
+          <h2 class="section-title">أظرف مختومة بالحب</h2>
+          <p class="section-subtitle">اضغطي على أي ظرف مغلق لتقرئي الرسالة التي خبّأتها لكِ خصيصاً لتلك اللحظة.</p>
+        </div>
+
+        <div id="envelopes-grid" class="envelopes-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. قسم معرض الذكريات ==================== -->
+    <section id="gallery" class="gallery-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-badge">🖼️ معرض الذكريات</span>
+          <h2 class="section-title">إطارات تنتظر أجمل لحظاتنا</h2>
+          <p class="section-subtitle">إطارات فنية جاهزة لاستبدالها بصورنا الحقيقية، أو يمكنكِ معاينة صوركِ مباشرة من جهازكِ الآن.</p>
+        </div>
+
+        <div class="gallery-tools reveal">
+          <label class="gallery-upload-label" for="photo-picker">
+            <span>📷 أضيفي صوراً للمعاينة الفورية</span>
+            <input id="photo-picker" type="file" accept="image/*" multiple hidden />
+          </label>
+        </div>
+
+        <div id="masonry-gallery" class="masonry-gallery"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. قسم عداد الحب ==================== -->
+    <section id="counter" class="counter-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-badge">♾️ كل ثانية معكِ نعمة</span>
+          <h2 class="section-title">عداد حبنا</h2>
+          <p class="section-subtitle">كل يوم وساعة وثانية تمر وأنتِ في حياتي هي عمر جديد من السعادة.</p>
+        </div>
+
+        <div class="counter-panel reveal">
+          <div class="counter-grid" aria-live="polite">
+            <div class="counter-box">
+              <div id="c-days" class="counter-num">00</div>
+              <div class="counter-label">الأيام</div>
+            </div>
+            <div class="counter-box">
+              <div id="c-hours" class="counter-num">00</div>
+              <div class="counter-label">الساعات</div>
+            </div>
+            <div class="counter-box">
+              <div id="c-minutes" class="counter-num">00</div>
+              <div class="counter-label">الدقائق</div>
+            </div>
+            <div class="counter-box">
+              <div id="c-seconds" class="counter-num">00</div>
+              <div class="counter-label">الثواني</div>
+            </div>
+          </div>
+
+          <div class="counter-config">
+            <label for="love-start-date">حدّدا تاريخ بداية قصتنا:</label>
+            <input id="love-start-date" class="counter-input" type="datetime-local" />
+            <button id="save-date-btn" class="btn-subtle" type="button">حفظ التاريخ ❤️</button>
+            <p id="counter-status" class="counter-status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. قسم وعود وسيم لريماس ==================== -->
+    <section id="promises" class="promises-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-badge">💍 عهد من القلب</span>
+          <h2 class="section-title">وعود وسيم لريماس</h2>
+          <p class="section-subtitle">ليست مجرد كلمات تُكتب، بل عهود سأحفظها ما دام قلبي ينبض.</p>
+        </div>
+
+        <div class="promises-list">
+          <div class="promise-item reveal">
+            <span class="promise-num">01</span>
+            <p class="promise-text">سأظل أختاركِ كل يوم.</p>
+          </div>
+          <div class="promise-item reveal">
+            <span class="promise-num">02</span>
+            <p class="promise-text">سأحترم قلبكِ وأحافظ على مشاعركِ.</p>
+          </div>
+          <div class="promise-item reveal">
+            <span class="promise-num">03</span>
+            <p class="promise-text">سأكون بجانبكِ في الأيام الجميلة والصعبة.</p>
+          </div>
+          <div class="promise-item reveal">
+            <span class="promise-num">04</span>
+            <p class="promise-text">سأحاول دائماً أن أجعل ابتسامتكِ حاضرة.</p>
+          </div>
+          <div class="promise-item reveal">
+            <span class="promise-num">05</span>
+            <p class="promise-text">سأجعل الحب بيننا قائماً على الصدق والوفاء.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. قسم المستقبل ==================== -->
+    <section id="future" class="future-section">
+      <span class="shooting-star" aria-hidden="true"></span>
+      <span class="shooting-star" aria-hidden="true"></span>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-badge">🌌 سماء تجمعنا</span>
+          <h2 class="section-title">أحلامنا التي لم تأتِ بعد</h2>
+          <p class="section-subtitle">أجمل فصول قصتنا ما زالت تنتظرنا بين النجوم، حيث نصنع معاً غداً يشبه نقاء قلوبنا.</p>
+        </div>
+
+        <div class="dreams-grid">
+          <article class="dream-card reveal">
+            <span class="star-glyph">✨</span>
+            <h3>ذكريات نكتبها معاً</h3>
+            <p>رحلات جديدة، ضحكات لا تنتهي، وصور نلتقطها لنحكيها لأنفسنا بعد سنوات طويلة بنفس الشغف.</p>
+          </article>
+          <article class="dream-card reveal">
+            <span class="star-glyph">🌙</span>
+            <h3>بيت يملؤه الدفء</h3>
+            <p>مساحة دافئة تجمعنا بالطمأنينة والمودة، نعود إليها كل مساء ونحن نعلم أننا أجمل ما نملك.</p>
+          </article>
+          <article class="dream-card reveal">
+            <span class="star-glyph">♾️</span>
+            <h3>عمرٌ بلا نهاية</h3>
+            <p>أن نكبر معاً يداً بيد، وتبقى نظرتي إليكِ دائماً كما هي: نظرة عاشق يراكِ أجمل أقداره.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. المفاجأة الأخيرة ==================== -->
+    <section id="finale" class="finale-section">
+      <div class="container">
+        <div class="finale-content reveal">
+          <h2 class="finale-name">RIMAS</h2>
+          <p class="finale-quote">
+            «من وسيم إلى ريماس... قد لا أملك كل كلمات العالم، لكنني أملك قلباً اختارك أنتِ، وسيظل يحبكِ ما دام ينبض. أحبكِ... حباً لا ينتهي ♾️❤️»
+          </p>
+          <button id="surprise-btn" class="btn-surprise" type="button">اضغطي لتري مفاجأتي ✨</button>
+          <div id="surprise-banner" class="surprise-banner" aria-live="polite">
+            أنتِ أميرتي وأجمل حكاياتي إلى الأبد — RIMAS ♾️ WASEEM ❤️🌹
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    صُنع بكل الحب من وسيم إلى ريماس — RIMAS & WASEEM ♾️
+  </footer>
+
+  <!-- نافذة الرسائل السرية -->
+  <div id="letter-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button id="modal-close" class="modal-close" type="button" aria-label="إغلاق">✕</button>
+      <h3 id="modal-title" class="modal-title"></h3>
+      <p id="modal-text" class="modal-text"></p>
+    </div>
+  </div>
+
+  <!-- نافذة تكبير الصور (Lightbox) -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="عرض الذكرى بحجم كبير">
+    <div class="modal-box lightbox-content">
+      <button id="lightbox-close" class="modal-close" type="button" aria-label="إغلاق">✕</button>
+      <div id="lightbox-stage" class="lightbox-stage"></div>
+      <h3 id="lightbox-title" class="modal-title" style="padding-left:0; margin-bottom:6px;"></h3>
+      <p id="lightbox-desc" style="color:var(--text-muted);"></p>
+    </div>
+  </div>
+
+  <!-- مشغل الموسيقى الاختياري -->
+  <aside class="music-dock" aria-label="مشغل الموسيقى الرومانسية">
+    <button id="music-toggle" class="music-btn" type="button" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف الموسيقى">▶</button>
+    <button id="music-mute" class="music-btn" type="button" title="كتم الصوت" aria-label="كتم أو إلغاء كتم الصوت">🔊</button>
+    <label class="music-btn" for="music-file" title="اختيار ملف موسيقى خاص بكما" aria-label="إضافة ملف موسيقى">🎵
+      <input id="music-file" type="file" accept="audio/*" hidden />
+    </label>
+    <span id="music-status" class="music-label">موسيقى رومانسية</span>
+    <audio id="bg-audio" loop preload="none"></audio>
+  </aside>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ========================================================================
+         إعدادات قابلة للتعديل بسهولة (CONFIG)
+         ======================================================================== */
+      const CONFIG = {
+        // ضع تاريخ بداية قصتكما هنا بصيغة YYYY-MM-DDTHH:MM أو اتركه فارغاً للتعديل من داخل الموقع
+        loveStartDate: "",
+
+        // مسار ملف الموسيقى الخاص بكما إن وُجد (مثال: "assets/music/our-song.mp3")
+        customAudioSrc: "",
+
+        // نص الرسالة الرئيسية الطويلة
+        mainLetter: `أميرتي الجميلة ريماس،
+
+لا أعرف من أين أبدأ حين أكتب لكِ، لأن كل الكلمات تبدو صغيرة أمام ما أحمله لكِ في قلبي. منذ أن دخلتِ حياتي وأنتِ تغيّرين ملامح أيامي، تمنحين الصباح معنى أجمل، وتجعلين السكون أكثر دفئاً واطمئناناً.
+
+أحبكِ حباً عميقاً يتجاوز الوصف؛ حباً يسكن تفاصيل يومي، ويظهر في اشتياقي الدائم لكِ حتى وأنتِ قريبة مني. أشتاق لصوتكِ، لضحكتكِ، لحديثكِ الذي لا أملّ منه أبداً، وللشعور بالراحة الذي يغمرني بمجرد أن تكوني بخير.
+
+أنا ممتنٌ لكل لحظة جمعتني بكِ، وممتنٌ للقدر الذي أهداكِ لي. أنتِ أجمل إنسانة في حياتي، وبوجودكِ يصبح هذا العالم بأكمله مكاناً أرقّ وأجمل وأكثر إشراقاً.
+
+أمنيتي الدائمة ألا تفارق يدكِ يدي، وأن نبقى معاً في كل الفصول والأيام، نصنع ذكرياتنا ونحفظ حبنا نقياً صادقاً لا ينتهي أبداً.`,
+
+        // محطات قصة الحب (بدون تواريخ وهمية)
+        timeline: [
+          { id: "start", title: "بداية الحكاية", date: "", desc: "اللحظة التي فُتحت فيها أجمل صفحة في حياتي، وبدأ معها كل شيء يتغير للأجمل." },
+          { id: "first-talk", title: "أول حديث", date: "", desc: "الكلمات الأولى التي لامست القلب، وجعلتني أشعر أنني أمام شخص استثنائي لا يشبه أحداً." },
+          { id: "first-miss", title: "أول شعور بالاشتياق", date: "", desc: "حين أدركتُ أن غيابكِ لدقائق يجعل اليوم ناقصاً، وأن حضوركِ أصبح جزءاً من روحي." },
+          { id: "beautiful-moments", title: "اللحظات الجميلة", date: "", desc: "كل ضحكة وكل حديث دافئ وكل تفصيلة صغيرة جمعتنا وبقيت محفورة في قلبي." },
+          { id: "future-dreams", title: "أحلام المستقبل", date: "", desc: "الأيام القادمة التي ننتظرها بشغف لنحقق فيها كل ما تمنيناه معاً." }
+        ],
+
+        // الرسائل السرية
+        secretLetters: [
+          {
+            title: "افتحي عندما تشتاقين إليّ",
+            icon: "💌",
+            body: `يا ريماس،
+إذا فتحتِ هذا الظرف لأنكِ تشتاقين إليّ، فاعلمي أنني في هذه اللحظة نفسها أفكر فيكِ وأشتاق إليكِ أضعافاً.
+أغمضي عينيكِ لثوانٍ وتذكري أن المسافات لا تغيّر شيئاً من قرب قلبي من قلبكِ؛ أنا معكِ في كل نبضة، وسأكون قريباً منكِ دائماً.`
+          },
+          {
+            title: "افتحي عندما تكونين حزينة",
+            icon: "🌹",
+            body: `أميرتي الغالية،
+لا أحب أن يمسّ الحزن قلبكِ الجميل ولو للحظة. مهما كان ما يثقل صدركِ اليوم، تذكري أنكِ لستِ وحدكِ أبداً.
+أنا سندكِ وكتفكِ ومكان أمانكِ، ومستعد دائماً للاستماع إليكِ وتخفيف كل تعب حتى تعود تلك الابتسامة التي أعشقها.`
+          },
+          {
+            title: "افتحي عندما تريدين سماع كلام جميل",
+            icon: "✨",
+            body: `إلى أجمل من رأت عيني،
+أنتِ نعمة حقيقية في هذه الحياة، جميلة بروحكِ، رقيقة بقلبكِ، ومميزة في كل شيء تفعلينه.
+لو أتيح لي أن أختار من جديد ألف مرة، لاخترتكِ أنتِ في كل مرة دون تردد. وجودكِ وحده يجعل الدنيا تبتسم لي.`
+          },
+          {
+            title: "افتحي عندما تتساءلين كم أحبكِ",
+            icon: "♾️",
+            body: `يا كل عالمي،
+إن سألتِ نفسكِ يوماً عن حجم حبي لكِ، فانظري إلى السماء في ليلة مليئة بالنجوم؛ حبي لكِ أوسع منها وأعمق.
+أحبكِ بقدر ما ينبض قلبي، وبقدر ما أتمنى لكِ السعادة، وأكثر مما تستطيع أي لغة أن تعبّر عنه... أحبكِ حباً لا ينتهي.`
+          }
+        ],
+
+        // معرض الذكريات (يمكنك استبدال img بمسار صوركما الحقيقية مثل "assets/images/1.jpg")
+        gallery: [
+          { title: "إطار الذكرى الأولى", desc: "مكان مخصص لأجمل صورة تجمعنا — قابلة للاستبدال", size: "tall", icon: "🌹", img: "" },
+          { title: "لحظة لا تُنسى", desc: "أضيفي صورتنا المفضلة هنا", size: "medium", icon: "✨", img: "" },
+          { title: "ابتسامة تسكن القلب", desc: "ذكرى دافئة نحتفظ بها للأبد", size: "short", icon: "❤️", img: "" },
+          { title: "مساءٌ يجمعنا", desc: "إطار جاهز لصورنا الحقيقية", size: "tall", icon: "🌙", img: "" },
+          { title: "تفاصيل صغيرة نحبها", desc: "كل لحظة معكِ تستحق التوثيق", size: "medium", icon: "💌", img: "" },
+          { title: "وعدٌ بالمزيد من الذكريات", desc: "أجمل الصور ما زالت قادمة", size: "short", icon: "♾️", img: "" }
+        ]
+      };
+
+      /* ========================================================================
+         1. خلفية النجوم والقلوب المتحركة (Ambient Canvas)
+         ======================================================================== */
+      const ambientCanvas = document.getElementById("ambient-canvas");
+      const aCtx = ambientCanvas.getContext("2d");
+      let stars = [];
+      let hearts = [];
+
+      function resizeCanvases() {
+        ambientCanvas.width = window.innerWidth;
+        ambientCanvas.height = window.innerHeight;
+        celebrationCanvas.width = window.innerWidth;
+        celebrationCanvas.height = window.innerHeight;
+      }
+
+      function initAmbient() {
+        const count = Math.min(110, Math.floor((window.innerWidth * window.innerHeight) / 14000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * ambientCanvas.width,
+          y: Math.random() * ambientCanvas.height,
+          r: Math.random() * 1.6 + 0.4,
+          alpha: Math.random(),
+          speed: Math.random() * 0.015 + 0.005
+        }));
+
+        hearts = Array.from({ length: 18 }, () => ({
+          x: Math.random() * ambientCanvas.width,
+          y: Math.random() * ambientCanvas.height,
+          size: Math.random() * 7 + 5,
+          vy: -(Math.random() * 0.45 + 0.2),
+          vx: (Math.random() - 0.5) * 0.35,
+          alpha: Math.random() * 0.35 + 0.12
+        }));
+      }
+
+      function drawHeart(ctx, x, y, size, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, size * 0.3);
+        ctx.bezierCurveTo(-size, -size * 0.5, -size * 0.5, -size * 1.2, 0, -size * 0.4);
+        ctx.bezierCurveTo(size * 0.5, -size * 1.2, size, -size * 0.5, 0, size * 0.3);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animateAmbient() {
+        aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+
+        for (const s of stars) {
+          s.alpha += s.speed;
+          if (s.alpha > 1 || s.alpha < 0.15) s.speed *= -1;
+          aCtx.beginPath();
+          aCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          aCtx.fillStyle = `rgba(246, 226, 161, ${s.alpha})`;
+          aCtx.fill();
+        }
+
+        for (const h of hearts) {
+          h.y += h.vy;
+          h.x += h.vx;
+          if (h.y < -20) {
+            h.y = ambientCanvas.height + 20;
+            h.x = Math.random() * ambientCanvas.width;
+          }
+          drawHeart(aCtx, h.x, h.y, h.size, "#f472b6", h.alpha);
+        }
+
+        requestAnimationFrame(animateAmbient);
+      }
+
+      /* ========================================================================
+         2. شاشة الدخول والتنقل
+         ======================================================================== */
+      const splash = document.getElementById("splash");
+      const enterBtn = document.getElementById("enter-btn");
+      const topNav = document.getElementById("top-nav");
+      const menuToggle = document.getElementById("menu-toggle");
+      const mobileDrawer = document.getElementById("mobile-drawer");
+
+      enterBtn.addEventListener("click", () => {
+        splash.classList.add("exiting");
+        document.body.classList.remove("locked");
+        setTimeout(() => {
+          topNav.classList.add("visible");
+          startTypewriterIfReady();
+        }, 450);
+      });
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = mobileDrawer.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        mobileDrawer.setAttribute("aria-hidden", String(!isOpen));
+      });
+
+      mobileDrawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileDrawer.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+          mobileDrawer.setAttribute("aria-hidden", "true");
+        });
+      });
+
+      /* ========================================================================
+         3. تأثير الكتابة التدريجية للرسالة الرئيسية (Typewriter)
+         ======================================================================== */
+      const typeOutput = document.getElementById("typewriter-output");
+      const skipTypeBtn = document.getElementById("skip-typewriter");
+      let typeStarted = false;
+      let typeFinished = false;
+      let typeIndex = 0;
+      let typeTimer = null;
+
+      function renderTypewriterStep() {
+        if (typeFinished) return;
+        const text = CONFIG.mainLetter;
+        if (typeIndex <= text.length) {
+          typeOutput.innerHTML = text.slice(0, typeIndex).replace(/\n/g, "<br>") + '<span class="type-cursor" aria-hidden="true"></span>';
+          typeIndex++;
+          const char = text[typeIndex - 1];
+          const delay = char === "\n" ? 260 : char === "،" || char === "." ? 140 : 28;
+          typeTimer = setTimeout(renderTypewriterStep, delay);
+        } else {
+          finishTypewriter();
+        }
+      }
+
+      function finishTypewriter() {
+        typeFinished = true;
+        clearTimeout(typeTimer);
+        typeOutput.innerHTML = CONFIG.mainLetter.replace(/\n/g, "<br>");
+        skipTypeBtn.textContent = "إعادة قراءة التأثير ↻";
+      }
+
+      function startTypewriterIfReady() {
+        if (typeStarted) return;
+        typeStarted = true;
+        renderTypewriterStep();
+      }
+
+      skipTypeBtn.addEventListener("click", () => {
+        if (!typeFinished) {
+          finishTypewriter();
+        } else {
+          typeFinished = false;
+          typeIndex = 0;
+          skipTypeBtn.textContent = "عرض الرسالة كاملة";
+          renderTypewriterStep();
+        }
+      });
+
+      /* ========================================================================
+         4. بناء الـ Timeline القابل للتعديل مع حفظ محلي
+         ======================================================================== */
+      const timelineContainer = document.getElementById("timeline-container");
+      const savedTimelineDates = JSON.parse(localStorage.getItem("rw_timeline_dates") || "{}");
+
+      CONFIG.timeline.forEach((item) => {
+        const el = document.createElement("div");
+        el.className = "timeline-item reveal";
+        const val = savedTimelineDates[item.id] ?? item.date;
+
+        el.innerHTML = `
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <article class="timeline-card">
+            <div class="timeline-top">
+              <h3 class="timeline-title">${item.title}</h3>
+              <input class="timeline-date-input" type="text" value="${val}" placeholder="أضف التاريخ هنا..." aria-label="تاريخ ${item.title}" />
+            </div>
+            <p class="timeline-desc">${item.desc}</p>
+          </article>
+        `;
+
+        const input = el.querySelector("input");
+        input.addEventListener("input", () => {
+          savedTimelineDates[item.id] = input.value;
+          localStorage.setItem("rw_timeline_dates", JSON.stringify(savedTimelineDates));
+        });
+
+        timelineContainer.appendChild(el);
+      });
+
+      /* ========================================================================
+         5. الرسائل السرية (الأظرف التفاعلية)
+         ======================================================================== */
+      const envelopesGrid = document.getElementById("envelopes-grid");
+      const letterModal = document.getElementById("letter-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalText = document.getElementById("modal-text");
+      const modalClose = document.getElementById("modal-close");
+
+      CONFIG.secretLetters.forEach((letter) => {
+        const btn = document.createElement("article");
+        btn.className = "envelope-card reveal";
+        btn.tabIndex = 0;
+        btn.setAttribute("role", "button");
+        btn.innerHTML = `
+          <div class="wax-seal" aria-hidden="true">${letter.icon}</div>
+          <h3>${letter.title}</h3>
+          <span class="envelope-hint">اضغطي لفتح الظرف ✦</span>
+        `;
+
+        const openLetter = () => {
+          modalTitle.textContent = letter.title;
+          modalText.textContent = letter.body;
+          letterModal.classList.add("open");
+        };
+
+        btn.addEventListener("click", openLetter);
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLetter();
+          }
+        });
+        envelopesGrid.appendChild(btn);
+      });
+
+      function closeModals() {
+        letterModal.classList.remove("open");
+        lightboxModal.classList.remove("open");
+      }
+
+      modalClose.addEventListener("click", closeModals);
+      letterModal.addEventListener("click", (e) => { if (e.target === letterModal) closeModals(); });
+
+      /* ========================================================================
+         6. معرض الذكريات (Masonry + Lightbox + رفع فوري للمعاينة)
+         ======================================================================== */
+      const galleryEl = document.getElementById("masonry-gallery");
+      const photoPicker = document.getElementById("photo-picker");
+      const lightboxModal = document.getElementById("lightbox-modal");
+      const lightboxStage = document.getElementById("lightbox-stage");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      const lightboxDesc = document.getElementById("lightbox-desc");
+      const lightboxClose = document.getElementById("lightbox-close");
+
+      let galleryItems = [...CONFIG.gallery];
+
+      function renderGallery() {
+        galleryEl.innerHTML = "";
+        galleryItems.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "masonry-item reveal in-view";
+          card.tabIndex = 0;
+
+          if (item.img) {
+            card.innerHTML = `
+              <img src="${item.img}" alt="${item.title}" loading="lazy" />
+              <div class="memory-caption">
+                <h4>${item.title}</h4>
+                <span>${item.desc}</span>
+              </div>
+            `;
+          } else {
+            card.innerHTML = `
+              <div class="memory-placeholder ${item.size || "medium"}">
+                <div class="placeholder-emblem">${item.icon || "❤️"}</div>
+                <h4 style="font-family:var(--font-serif);color:var(--gold-light);font-size:1.25rem;">${item.title}</h4>
+                <p style="color:var(--text-muted);font-size:0.88rem;max-width:220px;">${item.desc}</p>
+              </div>
+            `;
+          }
+
+          const openLightbox = () => {
+            lightboxStage.innerHTML = item.img
+              ? `<img src="${item.img}" alt="${item.title}" />`
+              : `<div class="memory-placeholder tall">
+                   <div class="placeholder-emblem">${item.icon || "❤️"}</div>
+                   <p style="color:var(--rose-soft);">هذه المساحة مخصصة لصورتنا الحقيقية</p>
+                 </div>`;
+            lightboxTitle.textContent = item.title;
+            lightboxDesc.textContent = item.desc;
+            lightboxModal.classList.add("open");
+          };
+
+          card.addEventListener("click", openLightbox);
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openLightbox();
+            }
+          });
+          galleryEl.appendChild(card);
+        });
+      }
+
+      photoPicker.addEventListener("change", (e) => {
+        const files = Array.from(e.target.files || []);
+        files.forEach((file, idx) => {
+          const url = URL.createObjectURL(file);
+          galleryItems.unshift({
+            title: `ذكرى مضافة #${idx + 1}`,
+            desc: "معاينة فورية من جهازكِ",
+            img: url
+          });
+        });
+        renderGallery();
+      });
+
+      lightboxClose.addEventListener("click", closeModals);
+      lightboxModal.addEventListener("click", (e) => { if (e.target === lightboxModal) closeModals(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModals(); });
+
+      renderGallery();
+
+      /* ========================================================================
+         7. عداد الحب المتحرك (قابل للتعديل بدون تاريخ وهمي)
+         ======================================================================== */
+      const daysEl = document.getElementById("c-days");
+      const hoursEl = document.getElementById("c-hours");
+      const minsEl = document.getElementById("c-minutes");
+      const secsEl = document.getElementById("c-seconds");
+      const dateInput = document.getElementById("love-start-date");
+      const saveDateBtn = document.getElementById("save-date-btn");
+      const counterStatus = document.getElementById("counter-status");
+
+      let storedStart = localStorage.getItem("rw_love_start") || CONFIG.loveStartDate;
+      if (storedStart) dateInput.value = storedStart;
+
+      function updateCounter() {
+        if (!storedStart) {
+          daysEl.textContent = hoursEl.textContent = minsEl.textContent = secsEl.textContent = "00";
+          counterStatus.textContent = "اختارا تاريخ بداية قصتكما ليبدأ العداد بالحساب فوراً ❤️";
+          return;
+        }
+        const startMs = new Date(storedStart).getTime();
+        const diff = Date.now() - startMs;
+
+        if (isNaN(startMs) || diff < 0) {
+          daysEl.textContent = hoursEl.textContent = minsEl.textContent = secsEl.textContent = "00";
+          counterStatus.textContent = "يرجى اختيار تاريخ سابق للحظة الحالية.";
+          return;
+        }
+
+        const totalSecs = Math.floor(diff / 1000);
+        const days = Math.floor(totalSecs / 86400);
+        const hours = Math.floor((totalSecs % 86400) / 3600);
+        const mins = Math.floor((totalSecs % 3600) / 60);
+        const secs = totalSecs % 60;
+
+        daysEl.textContent = String(days).padStart(2, "0");
+        hoursEl.textContent = String(hours).padStart(2, "0");
+        minsEl.textContent = String(mins).padStart(2, "0");
+        secsEl.textContent = String(secs).padStart(2, "0");
+        counterStatus.textContent = "وما زال الحب يكبر مع كل ثانية ♾️";
+      }
+
+      saveDateBtn.addEventListener("click", () => {
+        if (!dateInput.value) return;
+        storedStart = dateInput.value;
+        localStorage.setItem("rw_love_start", storedStart);
+        updateCounter();
+      });
+
+      updateCounter();
+      setInterval(updateCounter, 1000);
+
+      /* ========================================================================
+         8. المفاجأة الأخيرة واحتفال الورود والقلوب (Celebration Canvas)
+         ======================================================================== */
+      const celebrationCanvas = document.getElementById("celebration-canvas");
+      const cCtx = celebrationCanvas.getContext("2d");
+      const finaleSection = document.getElementById("finale");
+      const surpriseBtn = document.getElementById("surprise-btn");
+      const surpriseBanner = document.getElementById("surprise-banner");
+
+      let celebrationParticles = [];
+      let celebrationRunning = false;
+
+      function spawnCelebrationBurst() {
+        const glyphs = ["❤️", "🌹", "✨", "💖", "🌸", "♾️"];
+        for (let i = 0; i < 85; i++) {
+          celebrationParticles.push({
+            x: Math.random() * celebrationCanvas.width,
+            y: celebrationCanvas.height + Math.random() * 120,
+            vx: (Math.random() - 0.5) * 3.4,
+            vy: -(Math.random() * 5.2 + 2.8),
+            size: Math.random() * 18 + 16,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.08,
+            alpha: 1,
+            glyph: glyphs[Math.floor(Math.random() * glyphs.length)]
+          });
+        }
+        if (!celebrationRunning) {
+          celebrationRunning = true;
+          animateCelebration();
+        }
+      }
+
+      function animateCelebration() {
+        cCtx.clearRect(0, 0, celebrationCanvas.width, celebrationCanvas.height);
+        celebrationParticles = celebrationParticles.filter((p) => p.alpha > 0.02);
+
+        for (const p of celebrationParticles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.035;
+          p.rot += p.vrot;
+          p.alpha -= 0.0045;
+
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate(p.rot);
+          cCtx.globalAlpha = Math.max(0, p.alpha);
+          cCtx.font = `${p.size}px serif`;
+          cCtx.textAlign = "center";
+          cCtx.textBaseline = "middle";
+          cCtx.fillText(p.glyph, 0, 0);
+          cCtx.restore();
+        }
+
+        if (celebrationParticles.length > 0) {
+          requestAnimationFrame(animateCelebration);
+        } else {
+          celebrationRunning = false;
+        }
+      }
+
+      surpriseBtn.addEventListener("click", () => {
+        finaleSection.classList.add("bloom");
+        surpriseBanner.classList.add("show");
+        spawnCelebrationBurst();
+        setTimeout(spawnCelebrationBurst, 600);
+      });
+
+      /* ========================================================================
+         9. مشغل الموسيقى الاختياري (مع دعم ملف خاص أو لحن هادئ احتياطي)
+         ======================================================================== */
+      const bgAudio = document.getElementById("bg-audio");
+      const musicToggle = document.getElementById("music-toggle");
+      const musicMute = document.getElementById("music-mute");
+      const musicFile = document.getElementById("music-file");
+      const musicStatus = document.getElementById("music-status");
+
+      if (CONFIG.customAudioSrc) bgAudio.src = CONFIG.customAudioSrc;
+
+      let audioCtx = null;
+      let synthGain = null;
+      let synthInterval = null;
+      let isPlaying = false;
+      let isMuted = false;
+
+      function startSoftMelody() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+          synthGain = audioCtx.createGain();
+          synthGain.gain.value = isMuted ? 0 : 0.08;
+          synthGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        // نغمات رومانسية هادئة (Am - F - C - G)
+        const notes = [220, 261.63, 329.63, 392, 349.23, 329.63, 293.66, 261.63];
+        let step = 0;
+        const playNote = () => {
+          const osc = audioCtx.createOscillator();
+          const noteGain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = notes[step % notes.length];
+          noteGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          noteGain.gain.exponentialRampToValueAtTime(1, audioCtx.currentTime + 0.15);
+          noteGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.5);
+          osc.connect(noteGain);
+          noteGain.connect(synthGain);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 1.55);
+          step++;
+        };
+        playNote();
+        synthInterval = setInterval(playNote, 1500);
+      }
+
+      function stopSoftMelody() {
+        clearInterval(synthInterval);
+        synthInterval = null;
+      }
+
+      musicToggle.addEventListener("click", () => {
+        if (!isPlaying) {
+          isPlaying = true;
+          musicToggle.textContent = "⏸";
+          if (bgAudio.src) {
+            bgAudio.muted = isMuted;
+            bgAudio.play().catch(() => startSoftMelody());
+          } else {
+            startSoftMelody();
+          }
+        } else {
+          isPlaying = false;
+          musicToggle.textContent = "▶";
+          bgAudio.pause();
+          stopSoftMelody();
+        }
+      });
+
+      musicMute.addEventListener("click", () => {
+        isMuted = !isMuted;
+        bgAudio.muted = isMuted;
+        if (synthGain) synthGain.gain.value = isMuted ? 0 : 0.08;
+        musicMute.textContent = isMuted ? "🔇" : "🔊";
+      });
+
+      musicFile.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        stopSoftMelody();
+        bgAudio.src = URL.createObjectURL(file);
+        musicStatus.textContent = file.name.replace(/\.[^.]+$/, "");
+        if (isPlaying) bgAudio.play();
+      });
+
+      /* ========================================================================
+         10. Intersection Observer للحركات عند التمرير
+         ======================================================================== */
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              if (entry.target.id === "finale") {
+                setTimeout(() => finaleSection.classList.add("bloom"), 450);
+              }
+            }
+          });
+        },
+        { threshold: 0.16 }
+      );
+
+      document.querySelectorAll(".reveal, #finale").forEach((el) => observer.observe(el));
+
+      /* تشغيل الخلفية */
+      resizeCanvases();
+      initAmbient();
+      animateAmbient();
+      window.addEventListener("resize", () => {
+        resizeCanvases();
+        initAmbient();
+      });
+    })();
+  </script>
+</body>
+</html>
